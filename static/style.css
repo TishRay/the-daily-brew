@@ -1,0 +1,42 @@
+body {
+    background-color: #f9f0e4;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.advent-calendar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    max-width: 750px;
+    margin: 40px auto;
+}
+
+.advent-door {
+    background-color: #8f2334;
+    color: white;
+    padding: 35px 10px;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.christmas-day-door {
+    background-color: #3f660f;
+    color: white;
+    padding: 35px 10px;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .advent-calendar {
+        grid-template-columns: repeat(3, 1fr);
+        margin: 20px;
+    }
+
+    .advent-door {
+        padding: 25px 5px;
+    }
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Daily Brew</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>The Daily Brew ☕</h1>
+    <p>Rate your brews throughout December!</p>
+
+    <div class="advent-calendar">
+        {% for day in days %}
+            {% if day == 25 %}
+                <div class="christmas-day-door">
+                    Day {{day}}
+                </div>
+            {% else %}
+            <div class="advent-door">
+                    Day {{ day }}
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+</body>
+</html>
