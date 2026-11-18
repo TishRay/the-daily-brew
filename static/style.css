@@ -1,3 +1,4 @@
+
 body {
     background-color: #f9f0e4;
     font-family: Arial, sans-serif;
@@ -12,31 +13,44 @@ body {
     margin: 40px auto;
 }
 
+/* Shared styling for all doors */
+.advent-door,
+.christmas-day-door {
+    color: white;
+    text-decoration: none;
+    padding: 35px 10px;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: bold;
+    transition: transform 0.2s ease;
+}
+
+/* Regular advent doors */
 .advent-door {
     background-color: #8f2334;
-    color: white;
-    padding: 35px 10px;
-    border-radius: 12px;
-    font-size: 20px;
-    font-weight: bold;
 }
 
+/* Christmas Day door */
 .christmas-day-door {
     background-color: #3f660f;
-    color: white;
-    padding: 35px 10px;
-    border-radius: 12px;
-    font-size: 20px;
-    font-weight: bold;
 }
 
+/* Hover effect */
+.advent-door:hover,
+.christmas-day-door:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+/* Mobile layout */
 @media (max-width: 600px) {
     .advent-calendar {
         grid-template-columns: repeat(3, 1fr);
         margin: 20px;
     }
 
-    .advent-door {
+    .advent-door,
+    .christmas-day-door {
         padding: 25px 5px;
     }
 }

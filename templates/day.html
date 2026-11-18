@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day {{ day }} | The Daily Brew</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Day {{ day }}☕</h1>
+    {% for tea in teas %}
+        <h2>{{ tea.name }}</h2>
+    {% endfor %}
+
+    <a href="/">Back to calendar</a>
+</body>
+</html>
