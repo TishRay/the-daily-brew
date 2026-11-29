@@ -18,7 +18,7 @@ def get_unlocked_day():
     # dats_passed = today - advent_start.days + 1
 
     # return max(0, min(days_passed, 25))
-    return 8
+    return 25
 
 @app.route("/")
 def home():

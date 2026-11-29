@@ -9,6 +9,7 @@
       rel="stylesheet"
       href="{{ url_for('static', filename='style.css') }}"
     />
+    <script src="https://unpkg.com/lucide@latest"></script>
   </head>
 
   <body>
@@ -19,7 +20,81 @@
       {% set rating = ratings[tea.id] %}
 
       <div class="tea-card">
-        <h2>{{ tea.name }}</h2>
+        
+        <h2 class="tea-name">{{ tea.name }}</h2>
+
+          <p class="tea-description">{{ tea.description }}</p>
+
+          <div class="tea-labels">
+              {% if tea.is_limited_edition %}
+                  <span>Limited edition</span>
+              {% endif %}
+
+              <span>{{ tea.tea_type }}</span>
+          </div>
+
+          <!-- Tea image will go here -->
+
+          <hr class="tea-divider">
+
+          <h3 class="brewing-heading">How to brew</h3>
+
+          <div class="brewing-instructions">
+
+              {% if tea.contains_caffeine is not none %}
+                  <div class="brew-item">
+                      <i data-lucide="coffee"></i>
+                      <strong>Caffeine</strong>
+
+                      {% if tea.contains_caffeine %}
+                          <span>Contains caffeine</span>
+                      {% else %}
+                          <span>Caffeine free</span>
+                      {% endif %}
+                  </div>
+              {% endif %}
+
+              <div class="brew-item">
+                  <i data-lucide="timer"></i>
+                  <strong>Brew time</strong>
+                  <span>{{ tea.brew_time }}</span>
+              </div>
+
+              {% if tea.temperature %}
+                  <div class="brew-item">
+                      <i data-lucide="thermometer"></i>
+                      <strong>Temperature</strong>
+                      <span>{{ tea.temperature }}°C</span>
+                  </div>
+              {% endif %}
+
+              <div class="brew-item">
+                  <i data-lucide="milk"></i>
+                  <strong>Milk</strong>
+                  <span>{{ tea.milk }}</span>
+              </div>
+
+          </div>
+
+          {% if tea.brew_time_without_milk %}
+              <p class="brewing-note">
+                  Brew for {{ tea.brew_time_without_milk }}
+                  if drinking without milk.
+              </p>
+          {% endif %}
+
+          <div class="tea-ingredients">
+              <strong>Ingredients</strong>
+
+              <p>{{ tea.ingredients }}</p>
+
+              <div class="allergen-warning">
+                  <i data-lucide="alert-triangle"></i>
+                  <span>May contain traces of nuts.</span>
+              </div>
+          </div>
+
+          <hr class="tea-divider">
 
         <div class="ratings-container">
 
@@ -141,5 +216,8 @@
     {% endfor %}
 
     <a href="/">Back to calendar</a>
+    <script>
+    lucide.createIcons();
+</script>
   </body>
 </html>
