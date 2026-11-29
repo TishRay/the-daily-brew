@@ -231,3 +231,62 @@ body {
 .rating-button:hover {
     background-color: #701b29;
 }
+
+.tea-card {
+    max-width: 750px;
+}
+
+.ratings-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.own-rating,
+.other-rating {
+    min-width: 0;
+}
+
+.other-rating {
+    border-left: 1px solid #ddd;
+    padding-left: 25px;
+}
+
+.other-rating .saved-rating span {
+    color: #386047;
+}
+
+.other-rating progress::-webkit-progress-value {
+    background-color: #386047;
+}
+
+.other-rating progress::-moz-progress-bar {
+    background-color: #386047;
+}
+
+.average-rating {
+    background-color: #eef2eb;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 25px;
+    color: #386047;
+}
+
+.average-score {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+@media (max-width: 600px) {
+    .ratings-container {
+        grid-template-columns: 1fr;
+    }
+
+    .other-rating {
+        border-left: none;
+        border-top: 1px solid #ddd;
+        padding-left: 0;
+        padding-top: 20px;
+    }
+}

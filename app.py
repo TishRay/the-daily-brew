@@ -17,7 +17,7 @@ def home():
     days = range(1,26)
     return render_template("index.html", days=days)
 
-@app.route("/day/<int:day>", methods=['GET'])
+@app.route("/day/<int:day>", methods=["GET"])
 def show_day(day):
     if "user_id" not in session:
         return redirect(url_for("login"))
@@ -30,19 +30,28 @@ def show_day(day):
     teas = tea_repository.find_by_day(day)
 
     ratings = {}
+    other_ratings = {}
+    averages = {}
 
     for tea in teas:
         ratings[tea.id] = rating_repository.find_by_user_and_tea(
-            session["user_id"], tea.id
-        )
+            session["user_id"], tea.id)
 
+        other_ratings[tea.id] = rating_repository.find_other_ratings(
+            tea.id, session["user_id"])
+
+        averages[tea.id] = rating_repository.average_rating(
+            tea.id)
+        
     edit_tea_id = request.args.get("edit", type=int)
-    
+
     return render_template(
         "day.html",
         day=day,
         teas=teas,
         ratings=ratings,
+        other_ratings=other_ratings,
+        averages=averages,
         edit_tea_id=edit_tea_id
     )
 
