@@ -8,6 +8,12 @@
 </head>
 <body>
     <h1>The Daily Brew ☕</h1>
+    <p>Welcome, {{ session["username"] }}!</p>
+
+    <form action="/logout" method="POST">
+        <button type="submit">Log out</button>
+    </form>
+
     <p>Rate your brews throughout December!</p>
 
     <div class="advent-calendar">
@@ -25,5 +31,6 @@
             {% endif %}
         {% endfor %}
     </div>
+    
 </body>
 </html>
