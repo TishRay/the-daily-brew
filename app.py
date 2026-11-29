@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, session, redirect, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
 from lib.tea_repository import TeaRepository
 from lib.user_repository import UserRepository
+from lib.rating_repository import RatingRepository
 from lib.database_connection import get_flask_database_connection
 import os
 
@@ -21,12 +22,32 @@ def show_day(day):
     if "user_id" not in session:
         return redirect(url_for("login"))
 
-    repository = TeaRepository(get_flask_database_connection(app))
-    teas = repository.find_by_day(day)
-    return render_template('day.html', day=day, teas=teas)
+    connection = get_flask_database_connection(app)
+
+    tea_repository = TeaRepository(connection)
+    rating_repository = RatingRepository(connection)
+
+    teas = tea_repository.find_by_day(day)
+
+    ratings = {}
+
+    for tea in teas:
+        ratings[tea.id] = rating_repository.find_by_user_and_tea(
+            session["user_id"], tea.id
+        )
+
+    edit_tea_id = request.args.get("edit", type=int)
+    
+    return render_template(
+        "day.html",
+        day=day,
+        teas=teas,
+        ratings=ratings,
+        edit_tea_id=edit_tea_id
+    )
 
 @app.route("/register", methods=['GET', 'POST'])
-def refister():
+def register():
     if request.method == "GET":
         return render_template("register.html")
 
@@ -79,6 +100,66 @@ def login():
         "login.html",
         error="Incorrect username or password"
     )
+
+@app.route("/tea/<int:tea_id>/rating", methods=["POST"])
+def save_rating(tea_id):
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    connection = get_flask_database_connection(app)
+
+    rating_repository = RatingRepository(connection)
+    tea_repository = TeaRepository(connection)
+
+    tea = tea_repository.find(tea_id)
+
+    if tea is None:
+        return "Tea not found", 404
+
+    user_id = session["user_id"]
+
+    try:
+        flavour = float(request.form["flavour"])
+        smell = float(request.form["smell"])
+        strength = float(request.form["strength"])
+        overall = float(request.form["overall"])
+    except (ValueError, KeyError):
+        return "Invalid rating", 400
+
+    allowed_ratings = [i / 2 for i in range(11)]
+
+    if any(score not in allowed_ratings for score in
+           [flavour, smell, strength, overall]):
+        return "Invalid rating", 400
+
+    comment = request.form.get("comment", "")
+
+    existing_rating = rating_repository.find_by_user_and_tea(
+        user_id, tea_id
+    )
+
+    if existing_rating:
+        rating_repository.update(
+            existing_rating.rating_id,
+            flavour,
+            smell,
+            strength,
+            overall,
+            comment
+        )
+
+    else:
+        rating_repository.create(
+            user_id,
+            tea_id,
+            flavour,
+            smell,
+            strength,
+            overall,
+            comment
+        )
+
+    return redirect(url_for("show_day", day=tea.day))
 
 @app.route("/logout", methods=["POST"])
 def logout():

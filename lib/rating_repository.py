@@ -45,9 +45,30 @@ class RatingRepository():
         )
         return None
 
-    def update(self, rating_id, field, value):
+    def update(self, rating_id, flavour, smell, strength, overall, comment):
         self._connection.execute(
-            f"UPDATE ratings SET {field} = %s WHERE rating_id = %s", 
-            [value, rating_id]
+            f"UPDATE ratings SET flavour = %s, smell =  %s, strength = %s, overall = %s, comment = %s WHERE rating_id = %s",
+            [flavour, smell, strength, overall, comment, rating_id]
         )
         return None
+
+    def find_by_user_and_tea(self, user_id, tea_id):
+        rows = self._connection.execute(
+            "SELECT * FROM ratings WHERE user_id = %s AND tea_id = %s", [user_id, tea_id]
+        )
+
+        if not rows:
+            return None
+
+        row = rows[0]
+
+        return Rating(
+            row["user_id"],
+            row["tea_id"],
+            row["flavour"],
+            row["smell"],
+            row["strength"],
+            row["overall"],
+            row["comment"],
+            row["rating_id"]
+        )

@@ -1,17 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Day {{ day }} | The Daily Brew</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-    <h1>Day {{ day }}☕</h1>
-    {% for tea in teas %}
-        <h2>{{ tea.name }}</h2>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <h1>The Daily Brew ☕</h1>
+    <h2>Day {{ day }}</h2>
+
+    {% for tea in teas %} {% set rating = ratings[tea.id] %}
+
+    <div class="tea-card">
+      <h2>{{ tea.name }}</h2>
+      <p>Your rating</p>
+
+      <p>Editing tea ID: {{ edit_tea_id }}</p>
+      <p>Current tea ID: {{ tea.id }}</p>
+      <p>IDs match: {{ edit_tea_id == tea.id }}</p>
+
+      {% if rating and edit_tea_id != tea.id %} {% for category in ['flavour',
+      'smell', 'strength', 'overall'] %}
+
+      <div class="saved-rating">
+        <strong>{{ category | capitalize }}</strong>
+        <span>{{ '%g' | format(rating[category]) }}/5</span>
+      </div>
+
+      <progress value="{{ rating[category] }}" max="5"></progress>
+      {% endfor %}
+      <h3>Comments</h3>
+      <p>{{ rating.comment or 'No comments added' }}</p>
+      <a
+        class="rating-button"
+        href="{{ url_for('show_day', day=day, edit=tea.id) }}"
+      >
+        Update rating
+      </a>
+      {% else %}
+
+      <form action="{{ url_for('save_rating', tea_id=tea.id) }}" method="POST">
+        {% for category in ['flavour', 'smell', 'strength', 'overall'] %}
+        <div class="rating-field">
+          <label>{{ category | capitalize }}</label>
+
+          <output> {{ rating[category] if rating else 2.5 }} </output>
+
+          <input
+            type="range"
+            name="{{ category }}"
+            min="0"
+            max="5"
+            step="0.5"
+            value="{{ rating[category] if rating else 2.5 }}"
+            oninput="this.previousElementSibling.value = this.value"
+          />
+        </div>
+        {% endfor %}
+        <label for="comment-{{ tea.id }}">Comments</label>
+        <textarea
+          id="comment-{{ tea.id }}"
+          name="comment"
+          placeholder="What did you think of today's brew?"
+        >
+{{ (rating.comment or '') if rating else '' }}</textarea
+        >
+        <button type="submit">Save rating</button>
+        {% if rating %}
+        <a href="{{ url_for('show_day', day=day) }}"> Cancel </a>
+        {% endif %}
+      </form>
+
+      {% endif %}
+    </div>
+
     {% endfor %}
 
     <a href="/">Back to calendar</a>
-</body>
+  </body>
 </html>
