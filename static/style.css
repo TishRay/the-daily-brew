@@ -1,9 +1,38 @@
 
+/* =========================
+   COLOUR VARIABLES
+   ========================= */
+
+:root {
+    --cream: #f9f0e4;
+    --burgundy: #8f2334;
+    --burgundy-dark: #701b29;
+    --christmas-green: #3f660f;
+    --rating-green: #386047;
+    --locked-background: #d6c7b9;
+    --locked-text: #86796d;
+    --gold: #d4af37;
+    --progress-background: #f1e5e7;
+    --average-background: #eef2eb;
+}
+
+/* =========================
+   GENERAL
+   ========================= */
+
 body {
-    background-color: #f9f0e4;
+    background-color: var(--cream);
     font-family: Arial, sans-serif;
     text-align: center;
 }
+
+.error {
+    color: var(--burgundy);
+}
+
+/* =========================
+   ADVENT CALENDAR
+   ========================= */
 
 .advent-calendar {
     display: grid;
@@ -13,51 +42,112 @@ body {
     margin: 40px auto;
 }
 
-/* Shared styling for all doors */
+/* Shared door styling */
+
+.advent-door,
+.christmas-day-door,
+.locked-door {
+    height: 120px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Unlocked doors */
+
 .advent-door,
 .christmas-day-door {
     color: white;
     text-decoration: none;
-    padding: 35px 10px;
-    border-radius: 12px;
-    font-size: 20px;
-    font-weight: bold;
     transition: transform 0.2s ease;
 }
 
-/* Regular advent doors */
 .advent-door {
-    background-color: #8f2334;
+    background-color: var(--burgundy);
 }
 
-/* Christmas Day door */
 .christmas-day-door {
-    background-color: #3f660f;
+    background-color: var(--christmas-green);
 }
 
-/* Hover effect */
 .advent-door:hover,
 .christmas-day-door:hover {
     transform: scale(1.05);
     cursor: pointer;
 }
 
-/* Mobile layout */
-@media (max-width: 600px) {
-    .advent-calendar {
-        grid-template-columns: repeat(3, 1fr);
-        margin: 20px;
-    }
+/* Locked doors */
 
-    .advent-door,
-    .christmas-day-door {
-        padding: 25px 5px;
-    }
+.locked-door {
+    background-color: var(--locked-background);
+    color: var(--locked-text);
+    cursor: not-allowed;
 }
 
-.login-form {
+.locked-door span {
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* Latest unlocked door */
+
+.today-door {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+/* =========================
+   SHARED FORM STYLING
+   ========================= */
+
+.login-form,
+.tea-card form {
     display: flex;
     flex-direction: column;
+}
+
+.login-form input,
+.tea-card textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+/* Shared buttons */
+
+.login-form button,
+.tea-card button,
+.rating-button {
+    background-color: var(--burgundy);
+    color: white;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.login-form button,
+.tea-card button {
+    border: none;
+    font-size: 16px;
+}
+
+.login-form button:hover,
+.rating-button:hover {
+    background-color: var(--burgundy-dark);
+}
+
+/* =========================
+   LOGIN AND REGISTRATION
+   ========================= */
+
+.login-form {
     gap: 12px;
     max-width: 300px;
     margin: 40px auto;
@@ -66,77 +156,32 @@ body {
     border-radius: 12px;
 }
 
-.login-form input {
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 16px;
-}
-
-.login-form button {
-    background-color: #8f2334;
-    color: white;
-    padding: 12px;
-    border: none;
-    border-radius: 6px;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.login-form button:hover {
-    background-color: #701b29;
-}
-
-.error {
-    color: #8f2334;
-}
-
-.login-form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    max-width: 300px;
-    margin: 40px auto;
-    padding: 30px;
-    background-color: white;
-    border-radius: 12px;
-}
-
-.login-form input {
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 16px;
-}
-
-.login-form button {
-    background-color: #8f2334;
-    color: white;
-    padding: 12px;
-    border: none;
-    border-radius: 6px;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.error {
-    color: #8f2334;
-}
+/* =========================
+   TEA CARDS
+   ========================= */
 
 .tea-card {
     background-color: white;
     border-radius: 12px;
     padding: 25px;
-    max-width: 450px;
+    max-width: 750px;
     margin: 25px auto;
     box-sizing: border-box;
 }
 
 .tea-card form {
-    display: flex;
-    flex-direction: column;
     gap: 15px;
 }
+
+.tea-card textarea {
+    min-height: 80px;
+    font-family: inherit;
+    resize: vertical;
+}
+
+/* =========================
+   RATING FORMS
+   ========================= */
 
 .rating-field {
     display: grid;
@@ -145,52 +190,32 @@ body {
     gap: 8px;
 }
 
-.rating-field label {
+.rating-field label,
+.rating-field output,
+.saved-rating span {
     font-weight: bold;
 }
 
-.rating-field output {
-    color: #8f2334;
-    font-weight: bold;
+.rating-field output,
+.saved-rating span {
+    color: var(--burgundy);
 }
 
 .rating-field input {
     grid-column: 1 / -1;
     width: 100%;
-    accent-color: #8f2334;
+    accent-color: var(--burgundy);
     cursor: pointer;
 }
 
-.tea-card textarea {
-    padding: 12px;
-    min-height: 80px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-family: inherit;
-    font-size: 16px;
-    resize: vertical;
-}
-
-.tea-card button {
-    background-color: #8f2334;
-    color: white;
-    padding: 12px;
-    border: none;
-    border-radius: 6px;
-    font-size: 16px;
-    cursor: pointer;
-}
+/* =========================
+   SAVED RATINGS
+   ========================= */
 
 .saved-rating {
     display: flex;
     justify-content: space-between;
-    margin-top: 15px;
-    margin-bottom: 8px;
-}
-
-.saved-rating span {
-    color: #8f2334;
-    font-weight: bold;
+    margin: 15px 0 8px;
 }
 
 .tea-card progress {
@@ -200,41 +225,33 @@ body {
     border: none;
     border-radius: 10px;
     overflow: hidden;
-    background-color: #f1e5e7;
+    background-color: var(--progress-background);
 }
 
 .tea-card progress::-webkit-progress-bar {
-    background-color: #f1e5e7;
+    background-color: var(--progress-background);
     border-radius: 10px;
 }
 
 .tea-card progress::-webkit-progress-value {
-    background-color: #8f2334;
+    background-color: var(--burgundy);
     border-radius: 10px;
 }
 
 .tea-card progress::-moz-progress-bar {
-    background-color: #8f2334;
+    background-color: var(--burgundy);
     border-radius: 10px;
 }
 
 .rating-button {
     display: block;
-    background-color: #8f2334;
-    color: white;
-    padding: 12px;
-    border-radius: 6px;
     text-decoration: none;
     margin-top: 20px;
 }
 
-.rating-button:hover {
-    background-color: #701b29;
-}
-
-.tea-card {
-    max-width: 750px;
-}
+/* =========================
+   SHARED RATINGS
+   ========================= */
 
 .ratings-container {
     display: grid;
@@ -253,23 +270,27 @@ body {
 }
 
 .other-rating .saved-rating span {
-    color: #386047;
+    color: var(--rating-green);
 }
 
 .other-rating progress::-webkit-progress-value {
-    background-color: #386047;
+    background-color: var(--rating-green);
 }
 
 .other-rating progress::-moz-progress-bar {
-    background-color: #386047;
+    background-color: var(--rating-green);
 }
 
+/* =========================
+   AVERAGE RATINGS
+   ========================= */
+
 .average-rating {
-    background-color: #eef2eb;
+    background-color: var(--average-background);
     border-radius: 10px;
     padding: 15px;
     margin-top: 25px;
-    color: #386047;
+    color: var(--rating-green);
 }
 
 .average-score {
@@ -278,7 +299,22 @@ body {
     margin: 10px 0;
 }
 
+/* =========================
+   MOBILE LAYOUT
+   ========================= */
+
 @media (max-width: 600px) {
+    .advent-calendar {
+        grid-template-columns: repeat(3, 1fr);
+        margin: 20px;
+    }
+
+    .advent-door,
+    .christmas-day-door,
+    .locked-door {
+        height: 100px;
+    }
+
     .ratings-container {
         grid-template-columns: 1fr;
     }

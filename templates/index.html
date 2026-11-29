@@ -17,20 +17,23 @@
     <p>Rate your brews throughout December!</p>
 
     <div class="advent-calendar">
-        {% for day in days %}
-            {% if day == 25 %}
-                <a href="{{ url_for('show_day', day=day)}}" 
-                   class="christmas-day-door">
-                    Day {{day}}
-                </a>
-            {% else %}
-            <a href="{{ url_for('show_day', day=day) }}" 
-               class="advent-door">
-                 Day {{ day }}
-            </a>
-            {% endif %}
-        {% endfor %}
+    {% for day in days %}
+        {% if day > unlocked_day %}
+        <div class="locked-door">
+            Day {{ day }}
+            <span>🔒</span>
+        </div>
+        {% else %}
+        <a
+            href="{{ url_for('show_day', day=day) }}"
+            class="{{ 'christmas-day-door' if day == 25 else 'advent-door' }}
+                {{ 'today-door' if day == unlocked_day else '' }}"
+        >
+            Day {{ day }}
+        </a>
+        {% endif %}
+    {% endfor %}
     </div>
-    
+
 </body>
 </html>

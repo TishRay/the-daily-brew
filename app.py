@@ -4,23 +4,43 @@ from lib.tea_repository import TeaRepository
 from lib.user_repository import UserRepository
 from lib.rating_repository import RatingRepository
 from lib.database_connection import get_flask_database_connection
+from datetime import datetime, date
+from zoneinfo import ZoneInfo
 import os
 
 app = Flask(__name__)
 app.secret_key=os.environ["SECRET_KEY"]
+
+def get_unlocked_day():
+    # today = datetime.now(ZoneInfo("Europe/London").date())
+    # advent_start = date(2026, 12, 1)
+
+    # dats_passed = today - advent_start.days + 1
+
+    # return max(0, min(days_passed, 25))
+    return 8
 
 @app.route("/")
 def home():
     if "user_id" not in session:
         return redirect(url_for("login"))
 
-    days = range(1,26)
-    return render_template("index.html", days=days)
+    days = range(1, 26)
+    unlocked_day = get_unlocked_day()
+
+    return render_template(
+        "index.html",
+        days=days,
+        unlocked_day=unlocked_day
+    )
 
 @app.route("/day/<int:day>", methods=["GET"])
 def show_day(day):
     if "user_id" not in session:
         return redirect(url_for("login"))
+
+    if day < 1 or day > get_unlocked_day():
+        return redirect(url_for("home"))
 
     connection = get_flask_database_connection(app)
 
@@ -124,6 +144,9 @@ def save_rating(tea_id):
 
     if tea is None:
         return "Tea not found", 404
+
+    if tea.day > get_unlocked_day():
+        return "This advent door is still locked", 403
 
     user_id = session["user_id"]
 
