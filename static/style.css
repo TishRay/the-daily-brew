@@ -435,3 +435,32 @@ body {
     border-radius: 16px;
     margin: 15px auto;
 }
+
+.tea-image {
+    display: block;
+    width: 190px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin: 15px auto;
+}
+
+.taste-section {
+    text-align: center;
+    margin: 20px auto;
+}
+
+.taste-section h3 {
+    color: #8f2334;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.taste-image {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    border-radius: 10px;
+    margin: 0 auto;
+}

@@ -6,6 +6,7 @@ from lib.rating_repository import RatingRepository
 from lib.database_connection import get_flask_database_connection
 from datetime import datetime, date
 from zoneinfo import ZoneInfo
+from pathlib import Path
 import os
 
 app = Flask(__name__)
@@ -65,6 +66,8 @@ def show_day(day):
         
     edit_tea_id = request.args.get("edit", type=int)
 
+    tea_image, taste_image = get_tea_images(day)
+
     return render_template(
         "day.html",
         day=day,
@@ -72,7 +75,9 @@ def show_day(day):
         ratings=ratings,
         other_ratings=other_ratings,
         averages=averages,
-        edit_tea_id=edit_tea_id
+        edit_tea_id=edit_tea_id,
+        tea_image=tea_image,
+        taste_image=taste_image
     )
 
 @app.route("/register", methods=['GET', 'POST'])
@@ -197,6 +202,25 @@ def save_rating(tea_id):
 def logout():
     session.clear()
     return redirect(url_for("login"))
+
+def get_tea_images(day):
+    static_folder = Path(app.static_folder)
+
+    tea_images = list(
+        (static_folder / "teas").glob(f"{day}_*")
+    )
+
+    if tea_images:
+        tea_image = f"teas/{tea_images[0].name}"
+    else:
+        tea_image = None
+
+    taste_image = f"tastes_like/{day}_tl.png"
+
+    if not (static_folder / taste_image).exists():
+        taste_image = None
+
+    return tea_image, taste_image
 
 if __name__ == "__main__":
     app.run(debug=True)

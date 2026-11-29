@@ -33,7 +33,24 @@
               <span>{{ tea.tea_type }}</span>
           </div>
 
-          <!-- Tea image will go here -->
+          {% if tea_image %}
+              <img
+                  class="tea-image"
+                  src="{{ url_for('static', filename=tea_image) }}"
+                  alt="{{ tea.name }}"
+              >
+          {% endif %}
+
+          {% if taste_image %}
+              <div class="taste-section">
+                  <h3>Tastes like</h3>
+                  <img
+                      class="taste-image"
+                      src="{{ url_for('static', filename=taste_image) }}"
+                      alt="Tasting notes for {{ tea.name }}"
+                  >
+              </div>
+          {% endif %}
 
           <hr class="tea-divider">
 
