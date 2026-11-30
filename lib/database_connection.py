@@ -12,9 +12,17 @@ class DatabaseConnection:
         self.test_mode = test_mode
 
     def connect(self):
+        if self.test_mode:
+            database_url = f"postgresql://localhost/{self.TEST_DATABASE_NAME}"
+        else:
+            database_url = os.environ.get(
+                "DATABASE_URL",
+                f"postgresql://localhost/{self.DEV_DATABASE_NAME}"
+            )
+
         try:
             self.connection = psycopg.connect(
-                f"postgresql://localhost/{self._database_name()}",
+                database_url,
                 row_factory=dict_row
             )
         except psycopg.OperationalError:
