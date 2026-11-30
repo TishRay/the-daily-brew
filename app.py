@@ -5,7 +5,6 @@ from lib.user_repository import UserRepository
 from lib.rating_repository import RatingRepository
 from lib.database_connection import get_flask_database_connection
 from datetime import datetime, date
-from zoneinfo import ZoneInfo
 from pathlib import Path
 import os
 
@@ -13,11 +12,11 @@ app = Flask(__name__)
 app.secret_key=os.environ["SECRET_KEY"]
 
 def get_unlocked_day():
-    today = datetime.now(ZoneInfo("Europe/London").date())
+    today = datetime.now().date()
     advent_start = date(2026, 12, 1)
 
-    days_passed = today - advent_start.days + 1
-
+    days_passed = (today - advent_start).days + 1
+    print(days_passed)
     return max(0, min(days_passed, 25))
     # return 25
 
