@@ -13,13 +13,13 @@ app = Flask(__name__)
 app.secret_key=os.environ["SECRET_KEY"]
 
 def get_unlocked_day():
-    # today = datetime.now(ZoneInfo("Europe/London").date())
-    # advent_start = date(2026, 12, 1)
+    today = datetime.now(ZoneInfo("Europe/London").date())
+    advent_start = date(2026, 12, 1)
 
-    # dats_passed = today - advent_start.days + 1
+    days_passed = today - advent_start.days + 1
 
-    # return max(0, min(days_passed, 25))
-    return 25
+    return max(0, min(days_passed, 25))
+    # return 25
 
 @app.route("/")
 def home():
